@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maestría & Posgrado | Gloria Solano</title>
+  <style>
+    :root {
+      --bg-ivory: #f7f4ef;
+      --card-bg: #ffffff;
+      --card-hover: #fcfaf7;
+      --border-color: #e4ddd3;
+      --champagne: #c5a059;
+      --rose-gold: #c98a80;
+      --rose-bg: rgba(216, 164, 153, 0.22);
+      --rose-text: #a66358;
+      --plum: #3d243c;
+      --text-muted: #6e5d6d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--plum);
+      padding: 30px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 1150px;
+      width: 100%;
+    }
+
+    /* Barra superior */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-back {
+      text-decoration: none;
+      color: var(--plum);
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+      border-color: var(--champagne);
+      color: var(--champagne);
+    }
+
+    .breadcrumb {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* Encabezado */
+    header {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 25px 30px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .header-info {
+      max-width: 750px;
+    }
+
+    .tag {
+      color: var(--champagne);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      color: var(--plum);
+      margin: 6px 0 10px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .header-badge {
+      font-size: 3.2rem;
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--border-color);
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Secciones */
+    .section-title {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--plum);
+      border-left: 4px solid var(--champagne);
+      padding-left: 12px;
+      margin: 32px 0 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background-color: var(--card-hover);
+      border-color: var(--champagne);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .category {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--champagne);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background-color: var(--rose-bg);
+      color: var(--rose-text);
+      border: 1px solid rgba(201, 138, 128, 0.5);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--plum);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .card-footer {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--champagne);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="btn-back">← Volver al Portal Central</a>
+      <span class="breadcrumb">Portal / Posgrado, Investigación & Desarrollo de Negocios</span>
+    </nav>
+
+    <header>
+      <div class="header-info">
+        <span class="tag">Posgrado • Estrategia • Innovación</span>
+        <h1>Proyectos de Maestría</h1>
+        <p>Repositorio académico de investigación aplicada, planes de negocio, análisis estratégico, entregas cuatrimestrales y documentación de titulación.</p>
+      </div>
+      <div class="header-badge">🎓</div>
+    </header>
+
+    <!-- Bloque 1: Proyectos Principales de Posgrado -->
+    <h2 class="section-title">Proyectos Aplicados y Modelos de Negocio</h2>
+    <section class="grid">
+      
+      <a href="#sos-escolar" class="card">
+        <div>
+          <div class="card-header">
+            <span class="category">Plan de Negocios</span>
+            <span class="badge">Proyecto Estrella</span>
+          </div>
+          <h3>SOS Escolar Express®</h3>
+          <p>Modelo de tienda virtual especializada en suministros escolares de emergencia nocturna, vestuario festivo y artículos curados para el mercado local.</p>
+        </div>
+        <div class="card-footer">Ver estudio y estructura →</div>
+      </a>
+
+      <a href="#centro-certificacion" class="card">
+        <div>
+          <div class="card-header">
+            <span class="category">Educación Ejecutiva</span>
+            <span class="badge">En Desarrollo</span>
+          </div>
+          <h3>Centro de Capacitación & Estándares CONOCER</h3>
+          <p>Diseño curricular y certificación de competencias laborales en comercio exterior, Excel avanzado, inglés técnico e inteligencia artificial aplicada.</p>
+        </div>
+        <div class="card-footer">Abrir propuesta académica →</div>
+      </a>
+
+      <a href="#tesis-investigacion" class="card">
+        <div>
+          <div class="card-header">
+            <span class="category">Titulación</span>
+            <span class="badge">En Curso</span>
+          </div>
+          <h3>Investigación y Avances de Tesis</h3>
+          <p>Planteamiento del problema, marco teórico, metodología, instrumentos de recolección de datos y capítulos entregados.</p>
+        </div>
+        <div class="card-footer">Consultar avances →</div>
+      </a>
+
+    </section>
+
+    <!-- Bloque 2: Biblioteca y Entregables -->
+    <h2 class="section-title">Biblioteca y Entregables Académicos</h2>
+    <section class="grid">
+
+      <a href="#asignaturas-posgrado" class="card">
+        <div>
+          <div class="card-header">
+            <span class="category">Materias</span>
+            <span class="badge">Vigente</span>
+          </div>
+          <h3>Asignaturas y Ensayos</h3>
+          <p>Trabajos individuales, análisis de casos empresariales, presentaciones ejecutivas y mapas conceptuales por materia.</p>
+        </div>
+        <div class="card-footer">Explorar carpeta →</div>
+      </a>
+
+      <a href="#biblioteca-maestria" class="card">
+        <div>
+          <div class="card-header">
+            <span class="category">Referencias</span>
+            <span class="badge">Actualizado</span>
+          </div>
+          <h3>Biblioteca Digital y Artículos</h3>
+          <p>Lecturas base, artículos científicos, normatividad empresarial y bibliografía en formato APA.</p>
+        </div>
+        <div class="card-footer">Abrir biblioteca →</div>
+      </a>
+
+      <a href="#presentaciones" class="card">
+        <div>
+          <div class="card-header">
+            <span class="category">Exposiciones</span>
+            <span class="badge">Listo</span>
+          </div>
+          <h3>Presentaciones y Pitch</h3>
+          <p>Diapositivas ejecutivas, resúmenes visuales y defensas de proyectos ante sínodos o evaluadores.</p>
+        </div>
+        <div class="card-footer">Ver presentaciones →</div>
+      </a>
+
+    </section>
+  </div>
+
+</body>
+</html>
