@@ -36,7 +36,6 @@
       width: 100%;
     }
 
-    /* Encabezado */
     header {
       display: flex;
       justify-content: space-between;
@@ -79,7 +78,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* Cuadrícula de Módulos Principales */
     .modules-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -141,14 +139,28 @@
       margin-bottom: 20px;
     }
 
+    /* Contenedor para los logos e iconos */
     .card-icon {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 2.5rem;
-      text-align: center;
-      padding: 15px 0;
-      opacity: 0.9;
+      padding: 10px;
     }
 
-    /* Sección Inferior */
+    .card-logo {
+      max-height: 95px;
+      max-width: 180px;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 0.2s;
+    }
+
+    .card:hover .card-logo {
+      transform: scale(1.05);
+    }
+
     .section-subtitle {
       font-size: 0.95rem;
       letter-spacing: 1px;
@@ -203,10 +215,9 @@
       </div>
     </header>
 
-    <!-- Módulos Principales -->
     <section class="modules-grid">
       
-      <!-- Módulo 1: Holístico -->
+      <!-- Módulo 1: Holístico con Logo -->
       <a href="#holistico" class="card">
         <div>
           <div class="card-top">
@@ -216,7 +227,9 @@
           <h2>BIENESTAR & TERAPIAS</h2>
           <p>GESTIÓN DE LA MENTE, PATRONES CONDUCTUALES, LINAJES Y DESARROLLO INTEGRAL.</p>
         </div>
-        <div class="card-icon">🌿</div>
+        <div class="card-icon">
+          <img src="logo-holistico.png" alt="Logo Holístico" class="card-logo">
+        </div>
       </a>
 
       <!-- Módulo 2: Maestría -->
@@ -232,7 +245,7 @@
         <div class="card-icon">🎓</div>
       </a>
 
-      <!-- Módulo 3: Clases -->
+      <!-- Módulo 3: Clases con Logo -->
       <a href="#clases" class="card">
         <div>
           <div class="card-top">
@@ -242,10 +255,12 @@
           <h2>MIS CLASES UNIVERSIDAD</h2>
           <p>REGÍMENES ADUANEROS, NORMATIVIDAD DE COMERCIO EXTERIOR, CASOS PRÁCTICOS Y RÚBRICAS.</p>
         </div>
-        <div class="card-icon">📚</div>
+        <div class="card-icon">
+          <img src="logo-docencia.png" alt="Logo Docencia" class="card-logo">
+        </div>
       </a>
 
-      <!-- Módulo 4: Comercio Exterior (Tu repo actual) -->
+      <!-- Módulo 4: Comercio Exterior -->
       <a href="https://github.io" target="_blank" class="card">
         <div>
           <div class="card-top">
@@ -260,7 +275,6 @@
 
     </section>
 
-    <!-- Accesos Rápidos Inferiores -->
     <h3 class="section-subtitle">Herramientas y Repositorios de Apoyo</h3>
     <section class="sub-grid">
       <a href="#recursos-holisticos" class="sub-card">
