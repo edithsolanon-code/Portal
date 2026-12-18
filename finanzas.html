@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo de Finanzas Personales | Gloria Solano</title>
+  <style>
+    :root {
+      --bg-main: #f4f6f9;
+      --bg-card: #ffffff;
+      --primary: #1b365d;      /* Azul marino ejecutivo */
+      --primary-light: #2c5282;
+      --accent: #c5a059;       /* Dorado sutil */
+      --success: #2f855a;
+      --warning: #d69e2e;
+      --danger: #c53030;
+      --text-main: #1a202c;
+      --text-muted: #4a5568;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+
+    body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.5; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #10243e 100%);
+      color: #fff;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    header h1 { font-size: 1.3rem; font-weight: 600; }
+    header p { font-size: 0.85rem; color: #cbd5e0; }
+
+    .header-actions { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
+
+    .btn-back {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-back:hover { background: rgba(255,255,255,0.22); }
+
+    .container { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
+
+    .privacy-banner {
+      background: #ebf8ff;
+      border-left: 4px solid var(--primary);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Pestañas */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Tarjetas Resumen */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      padding: 1.1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border-top: 4px solid var(--primary);
+    }
+    .kpi-card.income { border-top-color: var(--success); }
+    .kpi-card.expense { border-top-color: var(--danger); }
+    .kpi-card.balance { border-top-color: var(--accent); }
+
+    .kpi-title { font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; margin-top: 0.3rem; }
+
+    /* Paneles y Formularios */
+    .panel {
+      background: var(--bg-card);
+      padding: 1.3rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 1.5rem;
+    }
+
+    .panel h2 { font-size: 1.1rem; color: var(--primary); margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem;
+      align-items: end;
+    }
+
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
+    input, select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn-primary:hover { background: var(--primary-light); }
+
+    button.btn-sm {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.78rem;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-danger { background: #fed7d7; color: var(--danger); }
+    .btn-success { background: #c6f6d5; color: var(--success); }
+    .btn-outline { background: #fff; border: 1px solid #cbd5e0; color: var(--text-main); padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.82rem; }
+
+    /* Tablas */
+    .table-wrap { overflow-x: auto; margin-top: 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 0.7rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; color: var(--text-muted); font-weight: 600; }
+
+    .badge {
+      padding: 0.2rem 0.55rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-ingreso { background: #c6f6d5; color: #22543d; }
+    .badge-vital { background: #bee3f8; color: #2a4365; }
+    .badge-deuda { background: #feebc8; color: #744210; }
+    .badge-variable { background: #e2e8f0; color: #2d3748; }
+
+    /* Barra de progreso */
+    .progress-bg { background: #e2e8f0; border-radius: 99px; height: 18px; overflow: hidden; margin: 0.6rem 0; }
+    .progress-fill { background: linear-gradient(90deg, var(--primary), var(--success)); height: 100%; transition: width 0.3s; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Centro de Control Financiero Personal</h1>
+    <p>Organizar • Administrar • Invertir</p>
+  </div>
+  <div class="header-actions">
+    <button class="btn-outline" onclick="exportarCSV()">📥 Exportar Excel (CSV)</button>
+    <a href="index.html" class="btn-back">← Volver al Portal</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="privacy-banner">
+    <span>🔒 <strong>Modo Privado Local:</strong> Tus cifras se guardan únicamente en este navegador y nunca se suben al servidor público de GitHub.</span>
+    <span id="fecha-actual"></span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="cambiarTab('organizar', this)">1. Organizar (Flujo Semanal)</button>
+    <button class="tab-btn" onclick="cambiarTab('administrar', this)">2. Administrar (Mapa de Deudas)</button>
+    <button class="tab-btn" onclick="cambiarTab('invertir', this)">3. Invertir (Fondo y Simulador)</button>
+  </div>
+
+  <!-- TAB 1: ORGANIZAR -->
+  <div id="tab-organizar" class="tab-content active">
+    <div class="kpi-grid">
+      <div class="kpi-card income">
+        <div class="kpi-title">Ingresos Registrados</div>
+        <div class="kpi-value" id="kpi-ingresos">$0.00</div>
+      </div>
+      <div class="kpi-card expense">
+        <div class="kpi-title">Compromisos y Gastos</div>
+        <div class="kpi-value" id="kpi-gastos">$0.00</div>
+      </div>
+      <div class="kpi-card balance">
+        <div class="kpi-title">Caja de Flujo (Disponible)</div>
+        <div class="kpi-value" id="kpi-balance">$0.00</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Registrar Movimiento o Pago Programado</h2>
+      <div class="form-grid">
+        <div>
+          <label>Semana / Periodo</label>
+          <select id="mov-semana">
+            <option value="Semana 1">Semana 1</option>
+            <option value="Semana 2">Semana 2</option>
+            <option value="Semana 3">Semana 3</option>
+            <option value="Semana 4">Semana 4</option>
+          </select>
+        </div>
+        <div>
+          <label>Tipo</label>
+          <select id="mov-tipo">
+            <option value="ingreso">Ingreso (Nómina / Extra)</option>
+            <option value="vital">Gasto Vital (Casa / Comida / Servicios)</option>
+            <option value="deuda">Pago de Deuda / TDC</option>
+            <option value="variable">Gasto Variable / Otros</option>
+          </select>
+        </div>
+        <div>
+          <label>Concepto</label>
+          <input type="text" id="mov-concepto" placeholder="Ej. Nómina quincenal, Luz, Hipoteca..." />
+        </div>
+        <div>
+          <label>Monto ($ MXN)</label>
+          <input type="number" id="mov-monto" placeholder="0.00" step="0.01" />
+        </div>
+        <div>
+          <button class="btn-primary" onclick="agregarMovimiento()">+ Agregar</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Semana</th>
+              <th>Categoría</th>
+              <th>Concepto</th>
+              <th>Monto</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-movimientos"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: ADMINISTRAR DEUDAS -->
+  <div id="tab-administrar" class="tab-content">
+    <div class="kpi-grid">
+      <div class="kpi-card expense">
+        <div class="kpi-title">Saldo Total de Deudas</div>
+        <div class="kpi-value" id="kpi-deuda-total">$0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Suma de Pagos Mínimos / Semanales</div>
+        <div class="kpi-value" id="kpi-pago-minimo">$0.00</div>
+      </div>
+      <div class="kpi-card income">
+        <div class="kpi-title">Prioridad #1 (Bola de Nieve)</div>
+        <div class="kpi-value" id="kpi-prioridad" style="font-size:1.15rem;">Sin deudas activas</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Agregar Tarjeta, Préstamo o Compromiso</h2>
